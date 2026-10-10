@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/index.css">
     <title>최병권 포트폴리오</title>
 </head>
 
@@ -21,11 +21,11 @@
 
             <!-- 프로필 및 연락처 -->
             <div class="main-profile">
-                <section class="main-left">
+                <section class="profile-left">
                     <div class="profile">
                         <img
                             class="profile-img"
-                            src="img/profile.png"
+                            src="img/profile.jpg"
                             alt="최병권 프로필 사진"
                         >
                         <p class="profile-name">최병권</p>
@@ -51,7 +51,7 @@
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
-                                    네이버 블로그
+                                    네이버
                                 </a>
                             </span>
 
@@ -69,7 +69,7 @@
                 </section>
 
                 <!-- 기술 스택 -->
-                <section class="main-right">
+                <section class="profile-right">
                     <h2 class="content-header">TECH STACK</h2>
 
                     <div class="stack-item">
@@ -120,7 +120,7 @@
                     <h3 class="item-header">Spring Blog</h3>
 
                     <p class="project-period">
-                        개인 프로젝트 · [시작 연월] ~ [종료 연월 또는 진행 중]
+                        개인 프로젝트 · [2026.10]
                     </p>
 
                     <div class="project-stack">
@@ -131,27 +131,134 @@
                         <span class="item">H2 / MySQL</span>
                     </div>
 
-                    <p class="item-content">
+                    <div class="item-content">
                         회원과 게시글을 관리할 수 있는 웹 애플리케이션
-                    </p>
+                    </div>
 
-                    <h4>주요 기능</h4>
-                    <ul>
-                        <li>회원가입 및 로그인</li>
-                        <li>게시글 작성·조회·수정·삭제(CRUD)</li>
-                        <li>로그인 사용자와 게시글 작성자 연결</li>
-                        <li>게시글 수정·삭제 시 작성자 권한 검사</li>
-                        <li>예외 처리 및 오류 응답 관리</li>
-                    </ul>
+                    <div class="item-content">
+                        <h4>주요 기능</h4>
+                        <ul>
+                            <li>회원가입 및 로그인</li>
+                            <li>게시글 작성·조회·수정·삭제(CRUD)</li>
+                            <li>로그인 사용자와 게시글 작성자 연결</li>
+                            <li>게시글 수정·삭제 시 작성자 권한 검사</li>
+                            <li>예외 처리 및 오류 응답 관리</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="item-content">
+                        <h4>담당 역할</h4>
+                        <p>
+                            개인 프로젝트의 백엔드 기능 구현 및 데이터베이스 연동
+                        </p>
+                    </div>
 
-                    <h4>담당 역할</h4>
-                    <p>
-                        개인 프로젝트의 백엔드 기능 구현 및 데이터베이스 연동
-                    </p>
+                    <div class="item-content">
+                        <h4>배운 점</h4>
+                        <ul>
+                            <li>JPA의 영속성 컨텍스트와 변경 감지 원리 학습</li>
+                            <li>로그인 사용자와 게시글 작성자를 연결하고 권한을 검사하는 과정 이해</li>
+                            <li>예외 처리와 사용자에게 전달할 오류 응답의 중요성 학습</li>
+                        </ul>
+                    </div>
 
                     <p class="item-link">
                         <a
                             href="https://github.com/life-random/spring_blog"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            GitHub 저장소 →
+                        </a>
+                    </p>
+                </article>
+
+                <article class="project-item">
+                    <h3 class="item-header">team_project_jdbc</h3>
+
+                    <p class="project-period">
+                        팀 프로젝트 · [2026.9]
+                    </p>
+
+                    <div class="project-stack">
+                        <span class="item">Java</span>
+                        <span class="item">JDBC</span>
+                        <span class="item">Gradle</span>
+                        <span class="item">MySQL</span>
+                    </div>
+
+                    <p class="item-content">
+                        수강 신청 관리 시스템
+                    </p>
+
+                    <div class="item-content">
+                        <h4>주요 기능</h4>
+                        <ul>
+                            <li>회원 정보 관리</li>
+                            <li>강의 및 수강신청 관리</li>
+                            <li>수강생 성적 관리</li>
+                        </ul>
+                    </div>
+
+                    <div class="item-content">
+                        <h4>배운 점</h4>
+                        <ul>
+                            <li>JDBC를 이용한 데이터베이스 연결 및 SQL 실행 과정 이해</li>
+                            <li>SQL을 통해 데이터를 조회하고 변경하는 과정 학습</li>
+                            <li>팀 프로젝트에서 기능을 나누고 통합하는 경험</li>
+                        </ul>
+                    </div>
+
+                    <p class="item-link">
+                        <a
+                            href="https://github.com/is-hyun/team_project_jdbc.git"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            GitHub 저장소 →
+                        </a>
+                    </p>
+                </article>
+
+                <article class="project-item">
+                    <h3 class="item-header">class_team_project_html</h3>
+
+                    <p class="project-period">
+                        팀 프로젝트 · [2026.9]
+                    </p>
+
+                    <div class="project-stack">
+                        <span class="item">HTML</span>
+                        <span class="item">CSS</span>
+                        <span class="item">Git</span>
+                        <span class="item">GitHub</span>
+                    </div>
+
+                    <p class="item-content">
+                        HTML과 CSS를 활용한 웹 페이지 제작 프로젝트
+                    </p>
+
+                    <div class="item-content">
+                        <h4>주요 기능</h4>
+                        <ul>
+                            <li>HTML을 활용한 웹 페이지 구조 작성</li>
+                            <li>CSS를 활용한 페이지 레이아웃 및 디자인 구현</li>
+                            <li>Git과 GitHub를 이용한 소스 코드 관리</li>
+                        </ul>
+                    </div>
+
+                    <div class="item-content">
+                        <h4>배운 점</h4>
+                        <ul>
+                            <li>HTML 문서 구조와 CSS를 활용한 화면 구성 방법 학습</li>
+                            <li>Git의 커밋, 푸시 및 브랜치를 활용한 작업 흐름 숙달</li>
+                            <li>GitHub를 통한 코드 공유와 팀 프로젝트 협업 경험</li>
+                        </ul>
+                    </div>
+
+                    <p class="item-link">
+                        <a
+                            href="https://github.com/life-random/class_team_project_html"
                             target="_blank"
                             rel="noopener noreferrer"
                         >
@@ -164,5 +271,4 @@
         </div>
     </main>
 </body>
-
 </html>
