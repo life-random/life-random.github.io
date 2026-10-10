@@ -1,415 +1,168 @@
+
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>대학생 프로젝트 포트폴리오</title>
-    <style>
-        /* 전체 스타일 */
-        :root {
-            --primary-color: #4285f4;
-            --secondary-color: #34a853;
-            --accent-color: #fbbc05;
-            --text-color: #333;
-            --light-bg: #f9f9f9;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Noto Sans KR', Arial, sans-serif;
-        }
-        
-        body {
-            line-height: 1.6;
-            color: var(--text-color);
-            background-color: #fff;
-        }
-        
-        /* 헤더 영역 */
-        header {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            padding: 60px 0;
-            text-align: center;
-        }
-        
-        .profile-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        
-        .profile-img {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid white;
-            margin-bottom: 20px;
-            background-color: #e0e0e0;
-        }
-        
-        .name {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-        
-        .title {
-            font-size: 1.3rem;
-            margin-bottom: 20px;
-            font-weight: 300;
-        }
-        
-        .contact-info {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            margin-top: 20px;
-        }
-        
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        /* 본문 영역 */
-        main {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-        
-        section {
-            margin-bottom: 50px;
-        }
-        
-        .section-title {
-            font-size: 1.8rem;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid var(--primary-color);
-            color: var(--primary-color);
-        }
-        
-        /* 소개 영역 */
-        .about-content {
-            display: flex;
-            gap: 30px;
-            flex-wrap: wrap;
-        }
-        
-        .about-text {
-            flex: 1;
-            min-width: 300px;
-        }
-        
-        .skills {
-            flex: 1;
-            min-width: 300px;
-        }
-        
-        .skill-category {
-            margin-bottom: 20px;
-        }
-        
-        .skill-title {
-            font-weight: bold;
-            margin-bottom: 10px;
-            color: var(--secondary-color);
-        }
-        
-        .skill-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        
-        .skill-item {
-            background-color: var(--light-bg);
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-        }
-        
-        /* 프로젝트 테이블 영역 */
-        .project-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
-        }
-        
-        .project-table th {
-            background-color: var(--primary-color);
-            color: white;
-            text-align: left;
-            padding: 15px;
-            font-weight: 500;
-        }
-        
-        .project-table td {
-            padding: 15px;
-            border-bottom: 1px solid #e0e0e0;
-            vertical-align: top;
-        }
-        
-        .project-table tr:nth-child(even) {
-            background-color: var(--light-bg);
-        }
-        
-        .project-table tr:hover {
-            background-color: #f0f7ff;
-        }
-        
-        .project-title {
-            font-size: 1.1rem;
-            color: var(--primary-color);
-            margin-bottom: 5px;
-            font-weight: 500;
-        }
-        
-        .project-period {
-            font-size: 0.9rem;
-            color: #666;
-            margin-bottom: 10px;
-        }
-        
-        .project-description {
-            font-size: 0.95rem;
-            line-height: 1.5;
-        }
-        
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 10px;
-        }
-        
-        .tech-tag {
-            background-color: #e8f0fe;
-            padding: 3px 10px;
-            border-radius: 15px;
-            font-size: 0.8rem;
-            color: var(--primary-color);
-        }
-        
-        @media (max-width: 768px) {
-            .project-table {
-                display: block;
-                overflow-x: auto;
-            }
-        }
-        
-        /* 학술 활동 영역 */
-        .activity-item {
-            margin-bottom: 25px;
-            padding-bottom: 25px;
-            border-bottom: 1px solid #eee;
-        }
-        
-        .activity-item:last-child {
-            border-bottom: none;
-        }
-        
-        .activity-title {
-            font-size: 1.2rem;
-            margin-bottom: 8px;
-            color: var(--secondary-color);
-        }
-        
-        .activity-details {
-            font-size: 0.9rem;
-            color: #666;
-            margin-bottom: 10px;
-        }
-        
-        /* 푸터 영역 */
-        footer {
-            background-color: var(--light-bg);
-            padding: 30px 0;
-            text-align: center;
-        }
-        
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-        
-        .footer-link {
-            color: var(--primary-color);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-        
-        .footer-link:hover {
-            color: var(--secondary-color);
-        }
-        
-        .copyright {
-            font-size: 0.9rem;
-            color: #666;
-        }
-        
-        /* 반응형 디자인 */
-        @media (max-width: 768px) {
-            .name {
-                font-size: 2rem;
-            }
-            
-            .title {
-                font-size: 1.1rem;
-            }
-            
-            .section-title {
-                font-size: 1.5rem;
-            }
-            
-            .project-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <title>최병권 포트폴리오</title>
 </head>
+
 <body>
-    <!-- 헤더 영역 -->
     <header>
-        <div class="profile-container">
-            <img src="/api/placeholder/150/150" alt="프로필 사진" class="profile-img">
-            <h1 class="name">최병권</h1>
-            <p class="title">컴퓨터공학과 | 프론트엔드 개발자</p>
-            <div class="contact-info">
-                <div class="contact-item">
-                    <span>📧</span>
-                    <span>random0815@naver.com</span>
-                </div>
-                <div class="contact-item">
-                    <span>📱</span>
-                    <span>(+82)010-2210-3958</span>
-                </div>
-                <div class="contact-item">
-                    <span>🔗</span>
-                    <span>github.com/life-random</span>
-                </div>
-            </div>
+        <div class="header-layout">
+            <h1>BACKEND DEVELOPER</h1>
+            <span>PORTFOLIO · 2026</span>
         </div>
     </header>
 
-    <!-- 본문 영역 -->
-    <main>
-        <!-- 자기소개 섹션 -->
-        <section id="about">
-            <h2 class="section-title">자기소개</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>안녕하세요, 컴퓨터공학을 전공하는 대학생입니다. 사용자 중심의 웹 개발에 관심이 많으며, 새로운 기술을 배우고 적용하는 것을 좋아합니다. 특히 웹 프론트엔드 개발과 UI/UX 디자인에 관심이 많으며, 다양한 프로젝트를 통해 실무 경험을 쌓고 있습니다.</p>
-                    <p>대학 생활 동안 여러 팀 프로젝트에 참여하며 협업 능력을 기르고, 문제 해결 능력을 향상시켰습니다. 앞으로도 지속적인 학습과 도전을 통해 성장하는 개발자가 되고자 합니다.</p>
-                </div>
-                <div class="skills">
-                    <div class="skill-category">
-                        <h3 class="skill-title">프로그래밍 언어</h3>
-                        <div class="skill-list">
-                            <span class="skill-item">HTML5</span>
-                            <span class="skill-item">CSS3</span>
-                            <span class="skill-item">JavaScript</span>
-                            <span class="skill-item">Python</span>
-                            <span class="skill-item">Java</span>
-                            <span class="skill-item">C</span>
+    <main class="main">
+        <div class="main-layout">
+
+            <!-- 프로필 및 연락처 -->
+            <div class="main-profile">
+                <section class="main-left">
+                    <div class="profile">
+                        <img
+                            class="profile-img"
+                            src="img/profile.png"
+                            alt="최병권 프로필 사진"
+                        >
+                        <p class="profile-name">최병권</p>
+                        <p class="profile-job">Junior Backend Developer</p>
+                    </div>
+
+                    <div class="profile-info">
+                        <div class="info-item">
+                            <span class="item-header">E-MAIL</span>
+                            <span class="item-content">
+                                <a href="mailto:random0815@naver.com">
+                                    random0815@naver.com
+                                </a>
+                            </span>
+                        </div>
+
+                        <div class="info-item">
+                            <span class="item-header">기술 블로그</span>
+
+                            <span class="item-content">
+                                <a
+                                    href="https://blog.naver.com/random0815"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    네이버 블로그
+                                </a>
+                            </span>
+
+                            <span class="item-content">
+                                <a
+                                    href="https://diary57739.tistory.com/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    티스토리
+                                </a>
+                            </span>
                         </div>
                     </div>
-                    <div class="skill-category">
-                        <h3 class="skill-title">프레임워크 및 라이브러리</h3>
-                        <div class="skill-list">
-                            <span class="skill-item">React</span>
-                            <span class="skill-item">jQuery</span>
-                            <span class="skill-item">Node.js</span>
+                </section>
+
+                <!-- 기술 스택 -->
+                <section class="main-right">
+                    <h2 class="content-header">TECH STACK</h2>
+
+                    <div class="stack-item">
+                        <h3 class="item-header">LANGUAGE</h3>
+                        <div class="items">
+                            <span class="item">Java</span>
+                            <span class="item">SQL</span>
+                            <span class="item">Python</span>
+                            <span class="item">C</span>
                         </div>
                     </div>
-                    <div class="skill-category">
-                        <h3 class="skill-title">개발 도구</h3>
-                        <div class="skill-list">
-                            <span class="skill-item">Git</span>
-                            <span class="skill-item">VS Code</span>
-                            <span class="skill-item">Eclipse</span>
-                            <span class="skill-item">Figma</span>
-                            <span class="skill-item">PyCharm</span>
+
+                    <div class="stack-item">
+                        <h3 class="item-header">BACKEND</h3>
+                        <div class="items">
+                            <span class="item">Spring Boot</span>
+                            <span class="item">Spring MVC</span>
+                            <span class="item">JPA</span>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- 프로젝트 섹션 -->
-        <section id="projects">
-            <h2 class="section-title">프로젝트</h2>
-            <table class="project-table">
-                <thead>
-                    <tr>
-                        <th>프로젝트명</th>
-                        <th>기간</th>
-                        <th>설명</th>
-                        <th>기술 스택</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- 프로젝트 1 -->
-                    <tr>
-                        <td width="20%">
-                            <div class="project-title">얼굴 인식 및 추적 AI 드론 제작</div>
-                        </td>
-                        <td width="15%">
-                            <div class="project-period">2024.07 - 2024.10</div>
-                        </td>
-                        <td width="40%">
-                            <div class="project-description">대학생들이 전공 정보와 자료를 공유할 수 있는 커뮤니티 웹 서비스를 개발했습니다. 사용자 인증, 게시판, 파일 공유 기능을 구현하였습니다.</div>
-                        </td>
-                        <td width="25%">
-                            <div class="project-tech">
-                                <span class="tech-tag">Python</span>
-                                <span class="tech-tag">tello drone</span>
-                                <span class="tech-tag">PID 제어</span>
-                                <span class="tech-tag">OpenCV</span>
-                            </div>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
+                    <div class="stack-item">
+                        <h3 class="item-header">DATABASE</h3>
+                        <div class="items">
+                            <span class="item">MySQL</span>
+                            <span class="item">H2</span>
+                            <span class="item">Oracle</span>
+                        </div>
+                    </div>
 
-        <!-- 학술 활동 섹션 -->
-        <section id="activities">
-            <h2 class="section-title">학술 활동 및 수상 경력</h2>
-            
-            <div class="activity-item">
-                <h3 class="activity-title">교내 캡스톤 대회 </h3>
-                <p class="activity-details">2024.15 | 동의과학대학교</p>
-                <p>'AI 기반 학습 관리 앱' 프로젝트로 교내 소프트웨어 경진대회에서 우수상을 수상했습니다.</p>
+                    <div class="stack-item">
+                        <h3 class="item-header">TOOLS</h3>
+                        <div class="items">
+                            <span class="item">Git</span>
+                            <span class="item">GitHub</span>
+                            <span class="item">IntelliJ IDEA</span>
+                            <span class="item">Visual Studio Code</span>
+                        </div>
+                    </div>
+                </section>
             </div>
-        </section>
-    </main>
 
-    <!-- 푸터 영역 -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-links">
-                <a href="#" class="footer-link">GitHub</a>
-                <a href="#" class="footer-link">LinkedIn</a>
-                <a href="#" class="footer-link">이메일</a>
-            </div>
-            <p class="copyright">© 2025 최병권. All Rights Reserved.</p>
+            <!-- 프로젝트 -->
+            <section class="main-project">
+                <h2 class="content-header">PROJECTS</h2>
+
+                <article class="project-item">
+                    <h3 class="item-header">Spring Blog</h3>
+
+                    <p class="project-period">
+                        개인 프로젝트 · [시작 연월] ~ [종료 연월 또는 진행 중]
+                    </p>
+
+                    <div class="project-stack">
+                        <span class="item">Java</span>
+                        <span class="item">Spring Boot</span>
+                        <span class="item">Spring MVC</span>
+                        <span class="item">JPA</span>
+                        <span class="item">H2 / MySQL</span>
+                    </div>
+
+                    <p class="item-content">
+                        회원과 게시글을 관리할 수 있는 웹 애플리케이션
+                    </p>
+
+                    <h4>주요 기능</h4>
+                    <ul>
+                        <li>회원가입 및 로그인</li>
+                        <li>게시글 작성·조회·수정·삭제(CRUD)</li>
+                        <li>로그인 사용자와 게시글 작성자 연결</li>
+                        <li>게시글 수정·삭제 시 작성자 권한 검사</li>
+                        <li>예외 처리 및 오류 응답 관리</li>
+                    </ul>
+
+                    <h4>담당 역할</h4>
+                    <p>
+                        개인 프로젝트의 백엔드 기능 구현 및 데이터베이스 연동
+                    </p>
+
+                    <p class="item-link">
+                        <a
+                            href="https://github.com/life-random/spring_blog"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            GitHub 저장소 →
+                        </a>
+                    </p>
+                </article>
+            </section>
+
         </div>
-    </footer>
+    </main>
 </body>
+
 </html>
