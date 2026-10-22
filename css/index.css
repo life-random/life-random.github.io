@@ -34,6 +34,9 @@ header {
     justify-content: space-between;
     margin: 30px;
     margin-bottom: 50px;
+
+    padding-bottom: 50px;
+    border-bottom: 1px solid #3B82F6;
 }
 
 .profile-left {
@@ -62,7 +65,8 @@ header {
     width: 150px;
     height: 150px;
     border-radius: 50%;
-    object-fit: cover;
+    background-color: white;
+    object-fit: contain;
 }
 
 .profile-name {
@@ -84,6 +88,44 @@ header {
     border-radius: 5px;
 }
 
+/* 프로젝트 */
+.content-header{
+    text-align: center;
+}
+
+.project-item{
+    width: 420px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #3B82F6;
+}
+
+.item-header{
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.main-project{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    gap: 10px;
+}
+
+.project-stack{
+    margin: 10px 0px;
+}
+
+.project-stack, .item-content{
+    margin-bottom: 10px;
+}
+
+.item-link{
+    margin-top: 20px;
+    flex-shrink: 0;
+    bottom: 10px;
+}
 /* 반응형 디자인 */
 a,
 a:visited,
