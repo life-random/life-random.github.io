@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/index.css">
+    <title>학사 관리 프로그램 (JDBC) | 최병권 포트폴리오</title>
+</head>
+
+<body>
+    <header>
+        <h1>학사 관리 프로그램 (JDBC)</h1>
+    </header>
+
+    <main class="project-detail">
+        <nav class="project-nav" aria-label="포트폴리오">
+            <a href="../index.html#projects">← 프로필 및 프로젝트 목록</a>
+        </nav>
+
+        <p class="project-period">
+            5인 팀 프로젝트 · <time datetime="2026-09">2026.09</time>
+        </p>
+
+        <div class="project-stack">
+            <span class="item">Java</span>
+            <span class="item">JDBC</span>
+            <span class="item">MySQL</span>
+            <span class="item">Gradle</span>
+        </div>
+
+        <p class="item-content">
+            회원, 강의, 수강 신청, 성적을 관리하는 Java 데스크톱 프로그램입니다.
+            팀에서 성적 관리 기능을 담당해 서비스 검증 로직과 JDBC 데이터 접근 코드를 구현했습니다.
+        </p>
+
+        <section class="item-content">
+            <h2>담당 기능</h2>
+            <ul>
+                <li><strong>성적 조회</strong> — 전체 성적 조회와 학생별 조회를 구현했습니다. 성적·회원·강의 테이블을 조인해 학생 이름, 강의명, 점수를 함께 가져오고, 학생별 조회는 학번으로 범위를 좁혔습니다.</li>
+                <li><strong>성적 등록·수정·삭제</strong> — 학번과 강의 코드로 대상 학생과 강의가 존재하는지 확인했습니다. 점수가 입력된 경우 0~100 범위를 검증하고, 점수가 미입력인 상태도 DB에 저장할 수 있게 했습니다.</li>
+            </ul>
+        </section>
+
+        <section class="item-content">
+            <h2>성적 등록 시 수강 이력 검증</h2>
+            <p>
+                수강 기록이 있는 학생만 해당 강의의 성적을 등록할 수 있도록 했습니다.
+                자동 커밋을 끈 상태에서 JDBC로 수강 기록을 조회하고, 기록이 있으면 성적을 저장한 뒤 커밋했습니다.
+                수강 기록이 없거나 SQL 오류가 발생하면 롤백하고 호출부로 오류를 전달했습니다.
+            </p>
+        </section>
+
+        <p class="item-link">
+            <a href="https://github.com/is-hyun/team_project_jdbc" target="_blank" rel="noopener noreferrer">
+                GitHub 저장소 →
+            </a>
+        </p>
+        <p>
+            <a href="https://github.com/is-hyun/team_project_jdbc/pull/36" target="_blank" rel="noopener noreferrer">
+                성적 관리 기능 PR #36 →
+            </a>
+        </p>
+        <p>
+            <a href="https://github.com/is-hyun/team_project_jdbc/pull/64" target="_blank" rel="noopener noreferrer">
+                미입력 성적 처리 PR #64 →
+            </a>
+        </p>
+    </main>
+</body>
+
+</html>
