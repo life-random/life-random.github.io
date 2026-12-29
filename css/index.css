@@ -73,6 +73,7 @@ body {
 }
 
 .profile,
+.profile-intro,
 .profile-info {
     display: grid;
     gap: 8px;
@@ -94,6 +95,10 @@ body {
     color: var(--highlight);
     font-size: 0.875rem;
     font-weight: 700;
+}
+
+.profile-intro {
+    font-size: 0.9375rem;
 }
 
 .profile-info {
@@ -191,6 +196,17 @@ a:focus-visible {
     margin-bottom: 3px;
     color: var(--secondary-text);
     font-size: 0.875rem;
+}
+
+.project-contribution {
+    margin-top: 7px;
+    color: var(--secondary-text);
+    font-size: 0.9375rem;
+}
+
+.project-contribution strong {
+    margin-inline-end: 4px;
+    color: var(--highlight);
 }
 
 .main-project {
