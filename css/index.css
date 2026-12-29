@@ -5,45 +5,30 @@
 }
 
 body {
-    font-family: 'Noto Sans KR', sans-serif;
-    background-color: #f5f5f5;
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-}
-
-header {
-    background-color: #333;
-    color: #fff;
-    padding: 20px;
-    text-align: center;
-}
-
-.portfolio-home {
     --page-background: #fbfbfa;
     --page-text: #181d1b;
     --secondary-text: #505c56;
     --line: #cbd4ce;
     --surface: #eef2ef;
     --highlight: #076354;
+    --page-width: min(100% - 40px, 1040px);
+    --page-top: clamp(30px, 6vw, 68px);
     min-height: 100vh;
-    justify-content: flex-start;
     background: var(--page-background);
     color: var(--page-text);
+    font-family: 'Noto Sans KR', sans-serif;
     line-height: 1.6;
 }
 
 .site-header {
-    padding: 0;
     background: var(--page-background);
     color: var(--secondary-text);
     border-bottom: 1px solid var(--line);
-    text-align: start;
 }
 
 .header-layout,
 .main-layout {
-    width: min(100% - 40px, 1040px);
+    width: var(--page-width);
     margin-inline: auto;
 }
 
@@ -56,17 +41,21 @@ header {
     font-size: 0.75rem;
 }
 
-.site-name {
+.site-header .site-name {
     color: var(--page-text);
     font-size: 0.875rem;
     font-weight: 700;
+}
+
+.site-name:not(:hover):not(:focus-visible) {
+    text-decoration: none;
 }
 
 .main-layout {
     display: grid;
     grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
     gap: clamp(24px, 5vw, 56px);
-    padding-block: clamp(30px, 6vw, 68px) 0;
+    padding-block: var(--page-top) 0;
 }
 
 .main-profile {
@@ -94,7 +83,8 @@ header {
     object-fit: cover;
 }
 
-.profile-name {
+.profile-name,
+.project-title {
     font-size: clamp(2.75rem, 6vw, 4.125rem);
     letter-spacing: -0.055em;
     line-height: 1.08;
@@ -118,11 +108,13 @@ header {
     gap: 4px 10px;
 }
 
-.portfolio-home a {
+a {
+    color: inherit;
     text-underline-offset: 0.2em;
 }
 
-.portfolio-home a:hover {
+a:hover,
+a:focus-visible {
     color: var(--highlight);
 }
 
@@ -132,10 +124,10 @@ header {
 }
 
 .item {
-    background-color: #666;
-    color: #fff;
-    padding: 1px 5px;
-    margin: 1px;
+    padding: 2px 8px;
+    background: var(--surface);
+    color: var(--page-text);
+    font-size: 0.8125rem;
     border-radius: 5px;
 }
 
@@ -144,14 +136,6 @@ header {
     flex-wrap: wrap;
     gap: 4px;
     margin-top: 4px;
-}
-
-.profile-stack .item {
-    margin: 0;
-    padding: 2px 8px;
-    background: var(--surface);
-    color: var(--page-text);
-    font-size: 0.8125rem;
 }
 
 .content-header {
@@ -223,23 +207,45 @@ header {
 }
 
 .project-detail {
-    width: min(100% - 32px, 720px);
-    margin: 28px auto 48px;
-    line-height: 1.65;
+    width: min(var(--page-width), 760px);
+    margin-inline: auto;
+    padding-block: var(--page-top) 50px;
     overflow-wrap: anywhere;
 }
 
 .project-nav {
     margin-bottom: 20px;
+    color: var(--highlight);
+    font-size: 0.875rem;
+    font-weight: 700;
 }
 
-.project-detail .item-content {
-    margin-top: 22px;
+.project-title {
+    margin-bottom: 12px;
+}
+
+.project-detail .item-content,
+.project-detail .item-link {
+    margin-top: 24px;
+}
+
+.project-detail .item-content:has(> h2),
+.project-detail .item-link {
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
 }
 
 .project-detail h2,
 .project-detail h3 {
-    margin-bottom: 6px;
+    margin-bottom: 8px;
+}
+
+.project-detail h2 {
+    font-size: 1.375rem;
+}
+
+.project-detail h3 {
+    font-size: 1.0625rem;
 }
 
 .project-detail ul {
@@ -248,10 +254,6 @@ header {
 
 .project-detail li + li {
     margin-top: 6px;
-}
-
-.item-link {
-    margin-top: 24px;
 }
 
 @media (max-width: 680px) {
@@ -268,7 +270,7 @@ header {
 }
 
 @media (prefers-color-scheme: dark) {
-    .portfolio-home {
+    body {
         color-scheme: dark;
         --page-background: #171a19;
         --page-text: #f1f4f2;
@@ -277,11 +279,4 @@ header {
         --surface: #222a26;
         --highlight: #7ad9bd;
     }
-}
-
-a,
-a:visited,
-a:hover,
-a:active {
-    color: inherit;
 }
