@@ -117,83 +117,128 @@
             <section class="main-project">
 
                 <article class="project-item">
-                    <h3 class="item-header">Spring Blog</h3>
+                    <h3 class="item-header">StockFlow</h3>
 
                     <p class="project-period">
-                        개인 프로젝트 · [2026.10]
+                        5인 팀 프로젝트
                     </p>
 
                     <div class="project-stack">
-                        <span class="item">Java</span>
+                        <span class="item">Java 21</span>
                         <span class="item">Spring Boot</span>
-                        <span class="item">Spring MVC</span>
-                        <span class="item">JPA</span>
-                        <span class="item">H2 / MySQL</span>
+                        <span class="item">MySQL</span>
+                        <span class="item">React</span>
+                        <span class="item">Three.js</span>
                     </div>
 
-                    <div class="item-content">
-                        회원과 게시글을 관리할 수 있는 웹 애플리케이션
-                    </div>
+                    <p class="item-content">
+                        소상공인이 매장별 입출고와 재고를 관리하고, 입고일의 예상 재고와 소모량을 바탕으로 발주량을 제안받는 서비스
+                    </p>
 
                     <div class="item-content">
-                        <h4>주요 기능</h4>
+                        <h4>담당 기능</h4>
                         <ul>
-                            <li>회원가입 및 로그인</li>
-                            <li>게시글 작성·조회·수정·삭제(CRUD)</li>
-                            <li>로그인 사용자와 게시글 작성자 연결</li>
-                            <li>게시글 수정·삭제 시 작성자 권한 검사</li>
-                            <li>예외 처리 및 오류 응답 관리</li>
+                            <li>
+                                <strong>점포 접근 권한</strong> — REST API 경로 101개를 검토해 22개 경로의 검사를 공통화했습니다.
+                                점원의 배정이나 업무 권한이 회수되면 기존 로그인 세션의 다음 요청에도 반영하도록 구현했습니다.
+                            </li>
+                            <li>
+                                <strong>재고 알림과 이메일</strong> — 재고가 부족·과잉 기준에 들어가면 즉시 알리고,
+                                같은 상태가 이어지면 점포가 설정한 시각에 재알림을 생성했습니다.
+                                재고 변경이 커밋된 뒤 이메일을 발송하고, 예약 복구 작업과 겹쳐도 발송 호출이 한 번만 일어나도록 처리했습니다.
+                            </li>
+                            <li>
+                                <strong>점포 선택과 첫 설정</strong> — Three.js 화면과 일반 카드에 동일한 점포 선택·이동 로직을 적용했습니다.
+                                3D 로딩 중에도 방향키로 점포를 고를 수 있게 했고, 초기 재고를 0개로 저장한 경우에도 해당 설정 단계를 완료 처리했습니다.
+                            </li>
+                            <li>
+                                <strong>점주 계정 관리</strong> — 비밀번호 변경 중 인증이 만료되면 인증을 갱신하고 화면에서 다시 시도할 수 있게 했습니다.
+                                변경이 성공하면 이전 세션을 차단하고 변경한 브라우저의 로그인은 유지했습니다.
+                            </li>
                         </ul>
                     </div>
-                    
+
                     <div class="item-content">
-                        <h4>담당 역할</h4>
+                        <h4>트러블슈팅</h4>
+                        <h5>현재고 동시 조회 중 DB 연결 고갈</h5>
                         <p>
-                            개인 프로젝트의 백엔드 기능 구현 및 데이터베이스 연동
+                            재고 조회 트랜잭션이 DB 연결을 잡은 상태에서 별도 권한 검사용 연결을 요청해 HikariCP 풀이 고갈됐습니다.
+                            권한 검사가 끝나 연결을 반환한 뒤 재고 조회 트랜잭션을 시작하도록 순서를 바꿨습니다.
+                            리뷰어가 DB 연결 5개로 현재고 20건을 동시에 요청한 결과,
+                            <strong>HTTP 500 응답이 18건에서 0건</strong>으로 줄었습니다.
+                            <a
+                                href="https://github.com/heebaek200/stockflow/pull/214#pullrequestreview-6405321353"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >동시 조회 검증 기록</a>
+                        </p>
+                    </div>
+
+                    <div class="item-content">
+                        <h5>출고와 예약 재알림의 MySQL 교착</h5>
+                        <p>
+                            출고와 재알림이 점포 행과 품목 행을 서로 기다리면서, 예약 작업이 롤백되고 다음 점포의 알림까지 누락됐습니다.
+                            재알림의 점포 설정 조회에 공유 잠금을 적용하고, 품목 잠금을 얻은 뒤 최신 재고와 수신 설정을 다시 확인했습니다.
+                            MySQL 통합 테스트에서 <strong>A점의 부족 알림과 B점의 과잉 재알림이 각각 1건</strong> 생성됐고,
+                            자정에 재실행했을 때 추가 알림은 0건이었습니다.
+                            <a
+                                href="https://github.com/heebaek200/stockflow/pull/169#issuecomment-7727722069"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >재알림 검증 기록</a>
                         </p>
                     </div>
 
                     <p class="item-link">
                         <a
-                            href="https://github.com/life-random/spring_blog"
+                            href="https://github.com/heebaek200/stockflow"
                             target="_blank"
                             rel="noopener noreferrer"
                         >
                             GitHub 저장소 →
                         </a>
+                        ·
+                        <a
+                            href="https://github.com/heebaek200/stockflow/blob/main/docs/contributions/life-random.md#member-life-random"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            개인 기여 상세 →
+                        </a>
                     </p>
                 </article>
 
                 <article class="project-item">
-                    <h3 class="item-header">team_project_jdbc</h3>
+                    <h3 class="item-header">GoodsBridge</h3>
 
                     <p class="project-period">
-                        팀 프로젝트 · [2026.9]
+                        4인 팀 프로젝트 · 2026.11.02–11.23
                     </p>
 
                     <div class="project-stack">
-                        <span class="item">Java</span>
-                        <span class="item">JDBC</span>
-                        <span class="item">Gradle</span>
+                        <span class="item">Java 21</span>
+                        <span class="item">Spring Boot</span>
+                        <span class="item">Spring Security</span>
                         <span class="item">MySQL</span>
+                        <span class="item">Mustache</span>
                     </div>
 
                     <p class="item-content">
-                        수강 신청 관리 시스템
+                        오프라인 굿즈샵에서 이용자의 방문을 확인하고, 방문 여부에 따라 보증금을 정산하는 굿즈 교환·거래 플랫폼
                     </p>
 
                     <div class="item-content">
-                        <h4>주요 기능</h4>
+                        <h4>담당 역할</h4>
                         <ul>
-                            <li>회원 정보 관리</li>
-                            <li>강의 및 수강신청 관리</li>
-                            <li>수강생 성적 관리</li>
+                            <li>Spring Security와 JWT 기반 인증, 카카오·이메일 로그인 구현</li>
+                            <li>공통 예외 처리와 회원 정보 관리 구현</li>
+                            <li>인앱 알림과 AI 에이전트 기능 개발 참여</li>
                         </ul>
                     </div>
 
                     <p class="item-link">
                         <a
-                            href="https://github.com/is-hyun/team_project_jdbc.git"
+                            href="https://github.com/leeyonghee030/GoodsBridge"
                             target="_blank"
                             rel="noopener noreferrer"
                         >
@@ -203,7 +248,7 @@
                 </article>
 
                 <article class="project-item">
-                    <h3 class="item-header">class_team_project_html</h3>
+                    <h3 class="item-header">Steam 클론 페이지</h3>
 
                     <p class="project-period">
                         팀 프로젝트 · [2026.9]
@@ -212,30 +257,18 @@
                     <div class="project-stack">
                         <span class="item">HTML</span>
                         <span class="item">CSS</span>
+                        <span class="item">JavaScript</span>
                         <span class="item">Git</span>
                         <span class="item">GitHub</span>
                     </div>
 
                     <p class="item-content">
-                        HTML과 CSS를 활용한 웹 페이지 제작 프로젝트
+                        Steam의 스토어, 커뮤니티, 서비스 소개, 지원 화면을 구현한 프론트엔드 팀 프로젝트
                     </p>
 
                     <div class="item-content">
-                        <h4>주요 기능</h4>
-                        <ul>
-                            <li>HTML을 활용한 웹 페이지 구조 작성</li>
-                            <li>CSS를 활용한 페이지 레이아웃 및 디자인 구현</li>
-                            <li>Git과 GitHub를 이용한 소스 코드 관리</li>
-                        </ul>
-                    </div>
-
-                    <div class="item-content">
-                        <h4>배운 점</h4>
-                        <ul>
-                            <li>HTML 문서 구조와 CSS를 활용한 화면 구성 방법 학습</li>
-                            <li>Git의 커밋, 푸시 및 브랜치를 활용한 작업 흐름 숙달</li>
-                            <li>GitHub를 통한 코드 공유와 팀 프로젝트 협업 경험</li>
-                        </ul>
+                        <h4>담당 역할</h4>
+                        <p>팀원과 함께 메인 스토어 페이지의 HTML 구조와 화면 레이아웃을 구현했습니다.</p>
                     </div>
 
                     <p class="item-link">
@@ -250,7 +283,7 @@
                 </article>
 
                 <article class="project-item">
-                    <h3 class="item-header">face_randmark_drone</h3>
+                    <h3 class="item-header">DLIP Drone</h3>
 
                     <p class="project-period">
                         교내 캡스톤 프로젝트 · [2024.07 - 2024.10]
@@ -265,15 +298,14 @@
                     </div>
 
                     <p class="item-content">
-                        얼굴 랜드마크 기술을 활용한 드론 관련 프로젝트
+                        영상에서 얼굴 랜드마크를 추출하고 그 결과를 드론 제어 시스템에 연동한 캡스톤 프로젝트
                     </p>
 
                     <div class="item-content">
                         <h4>주요 기능</h4>
                         <ul>
-                            <li>얼굴 랜드마크 관련 코드 구현</li>
-                            <li>얼굴 랜드마크 처리 로직을 활용한 프로젝트 개발</li>
-                            <li>드론 비행 제어 시스템과의 연동</li>
+                            <li>얼굴 랜드마크 검출 및 처리</li>
+                            <li>랜드마크 처리 결과를 드론 비행 제어 시스템과 연동</li>
                         </ul>
                     </div>
 
