@@ -272,6 +272,33 @@ a:focus-visible {
     margin-top: 6px;
 }
 
+.project-detail .item-content > p + p {
+    margin-top: 8px;
+}
+
+.project-table {
+    width: 100%;
+    margin-top: 12px;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    text-align: start;
+}
+
+.project-table th,
+.project-table td {
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    vertical-align: top;
+}
+
+.project-table thead {
+    background: var(--surface);
+}
+
+.project-table th:first-child {
+    width: 28%;
+}
+
 .project-figure {
     margin-top: 20px;
 }
