@@ -8,10 +8,10 @@
     <title>최병권 포트폴리오</title>
 </head>
 
-<body>
-    <header>
+<body class="portfolio-home">
+    <header class="site-header">
         <div class="header-layout">
-            <h1>BACKEND DEVELOPER</h1>
+            <span class="site-name">최병권 / 포트폴리오</span>
             <span>PORTFOLIO · 2026</span>
         </div>
     </header>
@@ -19,22 +19,23 @@
     <main class="main">
         <div class="main-layout">
 
-            <!-- 프로필 및 연락처 -->
-            <div class="main-profile">
-                <section class="profile-left">
+            <aside class="main-profile" aria-labelledby="profile-name">
+                <section class="profile-summary" aria-labelledby="profile-name">
                     <div class="profile">
                         <img
                             class="profile-img"
                             src="img/profile.jpg"
                             alt="최병권 프로필 사진"
+                            width="88"
+                            height="88"
                         >
-                        <p class="profile-name">최병권</p>
                         <p class="profile-job">Junior Backend Developer</p>
+                        <h1 class="profile-name" id="profile-name">최병권</h1>
                     </div>
 
                     <div class="profile-info">
                         <div class="info-item">
-                            <span class="item-header">E-MAIL</span>
+                            <span class="item-header">이메일</span>
                             <span class="item-content">
                                 <a href="mailto:random0815@naver.com">
                                     random0815@naver.com
@@ -68,9 +69,8 @@
                     </div>
                 </section>
 
-                <!-- 기술 스택 -->
-                <section class="profile-right">
-                    <h2 class="content-header">TECH STACK</h2>
+                <section class="profile-stack" aria-labelledby="stack-heading">
+                    <h2 class="content-header" id="stack-heading">기술 스택</h2>
 
                     <div class="stack-item">
                         <h3 class="item-header">LANGUAGE</h3>
@@ -110,32 +110,38 @@
                         </div>
                     </div>
                 </section>
-            </div>
+            </aside>
 
             <!-- 프로젝트 -->
             <section id="projects" aria-labelledby="projects-heading">
-                <h2 id="projects-heading" class="content-header">PROJECTS</h2>
+                <h2 id="projects-heading" class="content-header">프로젝트</h2>
                 <ul class="main-project">
                     <li class="project-item">
-                        <h3><a href="projects/stockflow.html">StockFlow</a></h3>
+                        <h3><a href="projects/stockflow.html">StockFlow <span class="project-arrow" aria-hidden="true">↗</span></a></h3>
                         <p class="project-period">5인 팀 프로젝트 · <time datetime="2026-11-30">2026.11.30</time>–<time datetime="2026-12-28">12.28</time> (일일 리포트 기준)</p>
                         <p>매장별 재고를 관리하고 예상 소모량을 바탕으로 발주량을 제안하는 서비스</p>
                     </li>
 
                     <li class="project-item">
-                        <h3><a href="projects/goodsbridge.html">GoodsBridge</a></h3>
+                        <h3><a href="projects/goodsbridge.html">GoodsBridge <span class="project-arrow" aria-hidden="true">↗</span></a></h3>
                         <p class="project-period">4인 팀 프로젝트 · 2026.11.02–11.23</p>
                         <p>오프라인 굿즈샵을 거점으로 굿즈 교환과 거래를 중개하는 플랫폼</p>
                     </li>
 
                     <li class="project-item">
-                        <h3><a href="projects/steam.html">Steam 클론 페이지</a></h3>
-                        <p class="project-period">팀 프로젝트 · [2026.9]</p>
-                        <p>팀원과 함께 메인 스토어 화면을 구현한 프론트엔드 팀 프로젝트</p>
+                        <h3><a href="projects/steam.html">Steam 클론 페이지 <span class="project-arrow" aria-hidden="true">↗</span></a></h3>
+                        <p class="project-period">팀 프로젝트 · <time datetime="2026-09">2026.09</time></p>
+                        <p>메인 스토어를 공동 구현하고, 하단 게임 목록과 카테고리 탐색 화면을 담당한 프로젝트</p>
                     </li>
 
                     <li class="project-item">
-                        <h3><a href="projects/dlip-drone.html">DLIP Drone</a></h3>
+                        <h3><a href="projects/jdbc.html">학사 관리 프로그램 (JDBC) <span class="project-arrow" aria-hidden="true">↗</span></a></h3>
+                        <p class="project-period">5인 팀 프로젝트 · <time datetime="2026-09">2026.09</time></p>
+                        <p>회원·강의·수강·성적을 관리하는 Java 프로그램에서 성적 등록과 조회, 수정, 삭제를 담당</p>
+                    </li>
+
+                    <li class="project-item">
+                        <h3><a href="projects/dlip-drone.html">DLIP Drone <span class="project-arrow" aria-hidden="true">↗</span></a></h3>
                         <p class="project-period">교내 캡스톤 프로젝트 · [2024.07 - 2024.10]</p>
                         <p>얼굴 랜드마크 처리 결과를 드론 제어 시스템에 연동한 캡스톤 프로젝트</p>
                     </li>
