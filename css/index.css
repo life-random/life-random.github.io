@@ -256,6 +256,29 @@ a:focus-visible {
     margin-top: 6px;
 }
 
+.project-figure {
+    margin-top: 20px;
+}
+
+.project-figure a {
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.project-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: inherit;
+}
+
+.project-figure figcaption {
+    margin-top: 6px;
+    color: var(--secondary-text);
+    font-size: 0.875rem;
+}
+
 @media (max-width: 680px) {
     .main-layout {
         grid-template-columns: minmax(0, 1fr);
